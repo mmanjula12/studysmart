@@ -3,7 +3,7 @@
 A study and time-management website for middle school students, built around the **HELP** method:
 **H**ave a list · **E**stimate time · **L**ay out the week · **P**ace yourself.
 
-> Work in progress. Milestones 1–3 of 7 are done: project setup, Today and Week.
+> Work in progress. Milestones 1–4 of 7 are done: project setup, Today, Week and Focus.
 > The full README (features, privacy, publishing, district checklist) comes in milestone 7.
 
 ## Run it on your computer

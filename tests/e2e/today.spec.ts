@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { MONDAY, openApp, startFresh } from './helpers';
+import { MONDAY, openApp, selectedText, startFresh } from './helpers';
 
 test('shows the example week on first open', async ({ page }) => {
   await openApp(page);
@@ -99,7 +99,7 @@ test('the ▶ button opens Focus on that task', async ({ page }) => {
   await openApp(page);
   await page.getByRole('button', { name: 'Focus on Ch. 4 vocab flashcards on Quizlet' }).click();
   await expect(page).toHaveURL(/#focus$/);
-  await expect(page.getByText('Science: Ch. 4 vocab flashcards on Quizlet')).toBeVisible();
+  expect(await selectedText(page, 'Working on')).toBe('Science: Ch. 4 vocab flashcards on Quizlet');
 });
 
 test('never contacts another website', async ({ page, baseURL }) => {

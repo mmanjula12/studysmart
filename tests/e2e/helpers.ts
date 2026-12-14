@@ -11,3 +11,14 @@ export async function openApp(page: Page, at: Date = MONDAY, hash = '') {
 export async function startFresh(page: Page) {
   await page.getByRole('button', { name: 'Start fresh' }).click();
 }
+
+/** Like openApp, but with a controllable clock: use page.clock.fastForward() to skip time. */
+export async function openAppWithClock(page: Page, at: Date = MONDAY, hash = '') {
+  await page.clock.install({ time: at });
+  await page.goto('/' + hash);
+}
+
+/** The text of the chosen option in a dropdown. */
+export async function selectedText(page: Page, name: string) {
+  return page.getByRole('combobox', { name }).evaluate((el) => (el as HTMLSelectElement).selectedOptions[0]?.textContent ?? '');
+}
