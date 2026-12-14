@@ -106,27 +106,26 @@ npm run preview    # serves dist/ at http://localhost:4173
 The built site is plain HTML, CSS and JavaScript files in `dist/`. There's no server or
 database. Pick **one** of the options below.
 
-### Option A: GitHub Pages (free, link like `https://your-name.github.io/studysmart/`)
+### Option A: Vercel (how the pilot site is published)
 
-1. Create a free account at [github.com](https://github.com) and a **new empty repository**
-   (for example `studysmart`). Don't add a README; this project has one.
-2. In this folder, connect it and push (GitHub shows these commands on the new repository's page):
+The code is on GitHub, and Vercel builds and publishes it from there. The settings are in
+[`vercel.json`](vercel.json), so there's nothing to type into Vercel's build settings.
 
-   ```bash
-   git remote add origin https://github.com/YOUR-NAME/studysmart.git
-   git branch -M main
-   git push -u origin main
-   ```
+1. Sign in at [vercel.com](https://vercel.com) with your GitHub account.
+2. Choose **Add New… → Project**, find the `studysmart` repository and click **Import**.
+   (If it isn't listed, click **Adjust GitHub App Permissions** and give Vercel access to it.)
+3. Leave the settings as they are (Framework: Vite, build `npm run build`, output `dist`) and
+   click **Deploy**.
+4. After about a minute you get a link like `https://studysmart-xxxx.vercel.app`. Under
+   **Settings → Domains** you can change it to something easier, like `studysmart-pilot.vercel.app`.
 
-3. On GitHub, open the repository's **Settings → Pages**, and under **Build and deployment →
-   Source** choose **GitHub Actions**.
-4. Open the **Actions** tab. The "Test and publish" workflow runs all the tests, then publishes.
-   It takes a few minutes.
-5. When it's green, the link appears in **Settings → Pages** (and on the workflow run). That's the
-   link to share with the school.
+After that, every `git push` to `main` publishes a new version automatically. Other branches and
+pull requests get their own preview links. Separately, GitHub Actions runs all the tests on every
+push (the **Actions** tab on GitHub). Check it's green before sharing a new version.
 
-Every later `git push` to `main` re-tests and re-publishes automatically. If a test fails, the old
-version stays up.
+The study helper stays off. To turn it on later (only with a district-approved backend), add
+`VITE_STUDY_HELPER` and `VITE_STUDY_HELPER_URL` under Vercel → **Settings → Environment
+Variables**, then redeploy.
 
 ### Option B: Netlify (free, link like `https://studysmart-pilot.netlify.app`)
 
@@ -140,7 +139,7 @@ version stays up.
 
 To update the site, build again and drag the new `dist` folder onto the site's **Deploys** page.
 
-**Automatic (from GitHub):** push the code to GitHub (steps 1–2 of Option A), then in Netlify
+**Automatic (from GitHub):** with the code on GitHub, in Netlify
 choose **Add new site → Import an existing project → GitHub** and pick the repository. The
 settings in [`netlify.toml`](netlify.toml) are used automatically, and they also add extra
 security headers.
