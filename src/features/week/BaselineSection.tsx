@@ -85,7 +85,7 @@ export function BaselineSection() {
                 type="button"
                 className={styles.dayToggle}
                 aria-pressed={days.includes(i)}
-                aria-label={WEEKDAYS_LONG[i]}
+                title={WEEKDAYS_LONG[i]}
                 onClick={() => toggle(i)}
               >
                 {d}

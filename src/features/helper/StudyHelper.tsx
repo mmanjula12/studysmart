@@ -175,7 +175,7 @@ export default function StudyHelper({ focusTaskId }: { focusTaskId: string | nul
             </select>
           </label>
 
-          <div className={styles.msgs} ref={list} role="log" aria-live="polite" aria-label="Conversation">
+          <div className={styles.msgs} ref={list} role="log" aria-live="polite" aria-label="Conversation" tabIndex={0}>
             {bubbles.map((b, i) => (
               <p key={i} className={b.role === 'user' ? styles.user : styles.bot}>
                 <span className="visually-hidden">{b.role === 'user' ? 'You: ' : 'Helper: '}</span>

@@ -94,7 +94,7 @@ export function FocusScreen({ focusHeading, focusTaskId, go }: ScreenProps) {
         </div>
       )}
 
-      <div className={styles.preview} aria-live="polite" aria-label={`${workMin} minutes of focus, then a ${breakMin}-minute break`}>
+      <div className={styles.preview} role="group" aria-live="polite" aria-label={`${workMin} minutes of focus, then a ${breakMin}-minute break`}>
         <div className={styles.pv} aria-hidden="true">
           <span className={styles.pvNum}>{formatClock(workMin * 60)}</span>
           <span className={styles.pvLabel}>focus</span>

@@ -1,0 +1,24 @@
+# Netlify settings. Connect the repository in Netlify and these are picked up automatically.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Study helper: off. To turn on later, set VITE_STUDY_HELPER and VITE_STUDY_HELPER_URL
+  # in Netlify → Site configuration → Environment variables (not here).
+
+# Extra security headers. (GitHub Pages can't send headers; the page's own
+# Content-Security-Policy tag still applies there.)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Content-Security-Policy = "frame-ancestors 'none'"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -52,9 +52,9 @@ test('add and remove a weekly activity', async ({ page }) => {
   await page.getByRole('button', { name: 'Add to baseline' }).click();
   await expect(page.getByRole('alert')).toHaveText('Pick at least one day.');
 
-  await page.getByRole('button', { name: 'Saturday' }).click();
-  await page.getByRole('button', { name: 'Sunday' }).click();
-  await expect(page.getByRole('button', { name: 'Sunday' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Sat', exact: true }).click();
+  await page.getByRole('button', { name: 'Sun', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Sun', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Add to baseline' }).click();
 
   await expect(page.getByText('Sat, Sun · 1 h 15 min')).toBeVisible();
