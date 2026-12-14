@@ -1,0 +1,23 @@
+.screen {
+  display: grid;
+  gap: 12px;
+}
+
+.title {
+  font-size: 30px;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.title:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.subtitle {
+  color: var(--soft);
+  margin-top: -6px;
+}

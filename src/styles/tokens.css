@@ -1,0 +1,60 @@
+/* StudySmart design tokens. Light by default; dark follows the device setting. */
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --navy: #1f2a44;
+  --cream: #fbf8f1;
+  --orange: #f2a33a;
+
+  /* Surfaces and text */
+  --bg: #f3eee3;
+  --surface: #fbf8f1;
+  --paper: #ffffff;
+  --ink: #1f2a44;
+  --soft: #566079;
+  --line: #e4ded0;
+  --field-line: #8a8fa0; /* form borders: 3:1 against the page */
+
+  /* Roles */
+  --action: #f2a33a;
+  --on-action: #1f2a44;
+  --teal: #1f7a6f;
+  --on-teal: #ffffff;
+  --mint: #eaf3f0;
+  --warn: #b4441c;
+  --warn-bg: #fdede4;
+  --focus: #c46a00;
+
+  /* Type */
+  --font-head: 'Fredoka Variable', 'Fredoka', Verdana, sans-serif;
+  --font-body: 'Nunito Sans Variable', 'Nunito Sans', Arial, sans-serif;
+
+  /* Shape */
+  --radius-s: 10px;
+  --radius: 16px;
+  --radius-l: 20px;
+  --tap: 44px;
+  --shadow: 0 18px 40px -24px rgba(15, 25, 50, 0.35);
+  --nav-h: 64px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111829;
+    --surface: #1b2540;
+    --paper: #222e4d;
+    --ink: #eef1f7;
+    --soft: #aeb8cc;
+    --line: #33405f;
+    --field-line: #6f7c9c;
+    --teal: #5cc2b3;
+    --on-teal: #111829;
+    --mint: #1e3a3d;
+    --warn: #ff9a73;
+    --warn-bg: #3a2420;
+    --focus: #f2a33a;
+    --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+  }
+}
