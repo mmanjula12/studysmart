@@ -59,8 +59,8 @@ export function AddTaskForm({ today }: { today: string }) {
       <h2 id={`${id}-title`} className={styles.formTitle}>
         Add a task
       </h2>
-      <div className={styles.row}>
-        <label className={styles.field}>
+      <div className="form-row">
+        <label className="field">
           Subject
           <select value={subject} onChange={(e) => setSubject(e.target.value as Subject)}>
             {SUBJECTS.map((s) => (
@@ -68,7 +68,7 @@ export function AddTaskForm({ today }: { today: string }) {
             ))}
           </select>
         </label>
-        <label className={styles.field}>
+        <label className="field">
           Day
           <select value={date} onChange={(e) => setDate(e.target.value)}>
             {days.map((d) => (
@@ -79,8 +79,8 @@ export function AddTaskForm({ today }: { today: string }) {
           </select>
         </label>
       </div>
-      <div className={styles.row}>
-        <label className={`${styles.field} ${styles.wide}`}>
+      <div className="form-row">
+        <label className="field wide">
           What exactly?
           <input
             ref={textRef}
@@ -92,7 +92,7 @@ export function AddTaskForm({ today }: { today: string }) {
             aria-describedby={`${id}-vague`}
           />
         </label>
-        <label className={`${styles.field} ${styles.narrow}`}>
+        <label className="field narrow">
           Minutes
           <input
             type="number"
@@ -126,7 +126,7 @@ export function AddTaskForm({ today }: { today: string }) {
 
       <div id={`${id}-vague`} aria-live="polite">
         {isVague(trimmed) && (
-          <p className={styles.nudge}>
+          <p className="nudge">
             “{trimmed}” is easy to skip. What exactly? Try something like “Ch. 4 flashcards”.
           </p>
         )}

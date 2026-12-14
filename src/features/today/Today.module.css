@@ -92,23 +92,6 @@
   color: var(--soft);
 }
 
-.iconBtn {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: var(--tap);
-  height: var(--tap);
-  border: 0;
-  border-radius: 12px;
-  background: var(--mint);
-  color: var(--teal);
-}
-
-.iconBtn.ghost {
-  background: transparent;
-  color: var(--soft);
-}
-
 .small {
   min-height: 36px;
   padding: 6px 10px;
@@ -155,42 +138,6 @@
   font-size: 21px;
 }
 
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.field {
-  display: grid;
-  gap: 4px;
-  flex: 1 1 140px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--soft);
-}
-
-.field.wide {
-  flex: 3 1 200px;
-}
-
-.field.narrow {
-  flex: 1 1 90px;
-}
-
-.field input,
-.field select {
-  min-height: var(--tap);
-  padding: 8px 10px;
-  border: 1px solid var(--field-line);
-  border-radius: var(--radius-s);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 16px; /* 16px stops phones zooming in on focus */
-  font-weight: 400;
-  width: 100%;
-}
-
 .sugg {
   font-size: 14px;
   font-weight: 700;
@@ -211,15 +158,6 @@
   font-weight: 800;
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.nudge {
-  background: var(--warn-bg);
-  color: var(--warn);
-  border-radius: 12px;
-  padding: 10px 12px;
-  font-size: 14px;
-  font-weight: 600;
 }
 
 .full {

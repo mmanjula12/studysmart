@@ -109,6 +109,90 @@ button {
   color: var(--soft);
 }
 
+/* Forms */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 140px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--soft);
+}
+
+.field.wide {
+  flex: 3 1 200px;
+}
+
+.field.narrow {
+  flex: 1 1 90px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 10px;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius-s);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 16px; /* 16px stops phones zooming in on focus */
+  font-weight: 400;
+}
+
+/* iPhone Safari ignores min-height on native dropdowns, which makes them too
+   small to tap. Turn off its styling and draw our own arrow instead. */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 34px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23566079' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+  cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23AEB8CC' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  }
+}
+
+/* A gentle warning, e.g. a vague task or a heavy day */
+.nudge {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Square icon-only button (always give it an aria-label) */
+.icon-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  border-radius: 12px;
+  background: var(--mint);
+  color: var(--teal);
+}
+
+.icon-btn.ghost {
+  background: transparent;
+  color: var(--soft);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

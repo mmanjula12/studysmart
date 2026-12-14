@@ -42,13 +42,13 @@ export function TaskRow({ task, onDone, onFocus, onDelete, note, extra }: Props)
         </button>
       )}
       {!task.done && (
-        <button type="button" className={styles.iconBtn} onClick={onFocus} aria-label={`Focus on ${task.text}`} title="Focus on this task">
+        <button type="button" className="icon-btn" onClick={onFocus} aria-label={`Focus on ${task.text}`} title="Focus on this task">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M7 4l13 8-13 8z" />
           </svg>
         </button>
       )}
-      <button type="button" className={`${styles.iconBtn} ${styles.ghost}`} onClick={onDelete} aria-label={`Delete ${task.text}`} title="Delete">
+      <button type="button" className="icon-btn ghost" onClick={onDelete} aria-label={`Delete ${task.text}`} title="Delete">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
           <path d="M6 6l12 12M18 6L6 18" />
         </svg>
