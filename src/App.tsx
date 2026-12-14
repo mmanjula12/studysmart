@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import styles from './App.module.css';
 import { SampleBanner, SaveWarning } from './components/SampleBanner';
 import { TABS, tabFromHash, type TabId } from './components/tabs';
@@ -7,6 +7,13 @@ import { FocusScreen } from './features/focus/FocusScreen';
 import { LearnScreen } from './features/learn/LearnScreen';
 import { TodayScreen } from './features/today/TodayScreen';
 import { WeekScreen } from './features/week/WeekScreen';
+import { HELPER_ENABLED } from './helper/config';
+
+// The flag is checked right here (not only in helper/config.ts) so the bundler can see
+// it's off and leave the chat code out of the published files entirely.
+const FLAG = import.meta.env.VITE_STUDY_HELPER;
+const StudyHelper =
+  (FLAG === 'mock' || FLAG === 'on') && HELPER_ENABLED ? lazy(() => import('./features/helper/StudyHelper')) : null;
 
 export function App() {
   const [tab, setTab] = useState<TabId>(() => tabFromHash(window.location.hash));
@@ -77,6 +84,11 @@ export function App() {
             </a>
           ))}
         </nav>
+        {StudyHelper && (
+          <Suspense fallback={null}>
+            <StudyHelper focusTaskId={focusTaskId} />
+          </Suspense>
+        )}
       </header>
 
       <main id="main" className={styles.main} tabIndex={-1}>

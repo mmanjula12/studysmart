@@ -1,3 +1,4 @@
+import { loadEnv } from 'vite';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
@@ -7,14 +8,15 @@ import type { Plugin } from 'vite';
  * which needs inline scripts for hot reload). Everything must come from our own
  * site: no third-party scripts, fonts, images or network calls.
  */
-function contentSecurityPolicy(): Plugin {
+function contentSecurityPolicy(helperOrigin: string | null): Plugin {
   const policy = [
     "default-src 'self'",
     "script-src 'self'",
     "style-src 'self'",
     "font-src 'self' data:",
     "img-src 'self' data:",
-    "connect-src 'self'",
+    // Only the district's study-helper backend, and only when that feature is turned on.
+    `connect-src 'self'${helperOrigin ? ' ' + helperOrigin : ''}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -27,12 +29,25 @@ function contentSecurityPolicy(): Plugin {
   };
 }
 
-export default defineConfig({
+/** The study helper backend's origin, if the helper is turned on with a URL. */
+function helperOrigin(mode: string): string | null {
+  const env = loadEnv(mode, process.cwd(), 'VITE_');
+  const flag = (process.env.VITE_STUDY_HELPER ?? env.VITE_STUDY_HELPER ?? '').toLowerCase();
+  const url = process.env.VITE_STUDY_HELPER_URL ?? env.VITE_STUDY_HELPER_URL ?? '';
+  if (flag !== 'on' || !url) return null;
+  const parsed = new URL(url);
+  if (parsed.protocol !== 'https:' && parsed.hostname !== 'localhost') {
+    throw new Error('VITE_STUDY_HELPER_URL must use https://');
+  }
+  return parsed.origin;
+}
+
+export default defineConfig(({ mode }) => ({
   // Relative paths, so the built site works at any address: GitHub Pages
   // (/repo-name/), Netlify, or a folder on the school's web server.
   base: './',
-  plugins: [react(), contentSecurityPolicy()],
+  plugins: [react(), contentSecurityPolicy(helperOrigin(mode))],
   test: {
     include: ['src/**/*.test.ts'],
   },
-});
+}));
