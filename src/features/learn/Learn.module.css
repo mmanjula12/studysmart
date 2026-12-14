@@ -1,0 +1,154 @@
+.section {
+  display: grid;
+  gap: 10px;
+}
+
+.sectionTitle {
+  font-size: 21px;
+}
+
+/* HELP list */
+.help {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.help li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.help b {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+.letter {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--action);
+  color: var(--on-action);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.helpText {
+  display: block;
+  font-size: 15px;
+  color: var(--soft);
+}
+
+/* Try it */
+.tryIt {
+  display: grid;
+  gap: 8px;
+  border: 2px solid var(--teal);
+}
+
+.kicker {
+  font-weight: 800;
+  color: var(--teal);
+  font-size: 14px;
+}
+
+.stepTitle {
+  font-size: 22px;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.dots i {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+
+.dots i[data-on] {
+  background: var(--action);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Tips */
+.tips {
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .tips {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tipTitle {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+/* Your data */
+.data {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin-top: 8px;
+}
+
+.danger {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid currentColor;
+}
+
+.confirm {
+  display: grid;
+  gap: 10px;
+  background: var(--warn-bg);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.confirm .danger {
+  background: var(--warn);
+  color: var(--paper);
+}
+
+.status {
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.status:empty {
+  margin-top: -10px;
+}
+
+.fine {
+  font-size: 13px;
+  color: var(--soft);
+}
