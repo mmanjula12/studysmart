@@ -3,7 +3,7 @@
 A study and time-management website for middle school students, built around the **HELP** method:
 **H**ave a list · **E**stimate time · **L**ay out the week · **P**ace yourself.
 
-> Work in progress. Milestone 1 of 7 (project setup, data layer, app shell) is done.
+> Work in progress. Milestones 1–2 of 7 are done: project setup and the Today screen.
 > The full README (features, privacy, publishing, district checklist) comes in milestone 7.
 
 ## Run it on your computer
@@ -20,6 +20,7 @@ Other commands:
 | Command | What it does |
 | --- | --- |
 | `npm test` | Runs the unit tests |
+| `npm run test:e2e` | Runs the browser tests (Chromebook-size Chrome and iPhone Safari). First time: `npx playwright install chromium webkit` |
 | `npm run build` | Builds the finished website into `dist/` |
 | `npm run preview` | Serves the built `dist/` folder so you can check it |
 

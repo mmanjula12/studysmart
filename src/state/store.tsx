@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useReducer, useRef, useState, type Dispatch, type ReactNode } from 'react';
 import { toISODate } from '../logic/dates';
+import { pruneOldTasks } from '../logic/today';
 import { reducer, type Action } from './reducer';
 import { createSampleData } from './sampleData';
 import { STORAGE_KEY, emptyData, loadData, parseStored, saveData } from './storage';
@@ -15,7 +16,10 @@ interface Store {
 const StoreContext = createContext<Store | null>(null);
 
 export function StoreProvider({ children, initial }: { children: ReactNode; initial?: AppData }) {
-  const [data, dispatch] = useReducer(reducer, undefined, () => initial ?? loadData() ?? createSampleData(toISODate(new Date())));
+  const [data, dispatch] = useReducer(reducer, undefined, () => {
+    const today = toISODate(new Date());
+    return initial ?? pruneOldTasks(loadData() ?? createSampleData(today), today);
+  });
   const [canSave, setCanSave] = useState(true);
   const lastSaved = useRef<string>('');
 

@@ -35,6 +35,21 @@ describe('reducer', () => {
     expect(d.baseline).toEqual([]);
   });
 
+  it('undo puts a deleted task back in the same place', () => {
+    let d = add(add(add()));
+    const [, middle] = d.tasks;
+    const after = reducer(d, { type: 'deleteTask', id: middle.id });
+    d = reducer(after, { type: 'restoreTask', task: middle, index: 1 });
+    expect(d.tasks[1]).toEqual(middle);
+    expect(reducer(d, { type: 'restoreTask', task: middle, index: 0 })).toBe(d); // no duplicates
+  });
+
+  it('moves a task to another day', () => {
+    let d = add();
+    d = reducer(d, { type: 'moveTask', id: d.tasks[0].id, date: '2026-12-16' });
+    expect(d.tasks[0].date).toBe('2026-12-16');
+  });
+
   it('clearAll removes everything, including example data', () => {
     expect(reducer(createSampleData('2026-12-14'), { type: 'clearAll' })).toEqual(emptyData());
   });

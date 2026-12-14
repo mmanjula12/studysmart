@@ -10,6 +10,9 @@ export type Action =
   | { type: 'addTask'; task: NewTask }
   | { type: 'setDone'; id: string; done: boolean }
   | { type: 'deleteTask'; id: string }
+  /** Put a deleted task back where it was (Undo). */
+  | { type: 'restoreTask'; task: Task; index: number }
+  | { type: 'moveTask'; id: string; date: string }
   | { type: 'addFocusTime'; id: string; seconds: number }
   | { type: 'setCanvasChecked'; date: string | null }
   | { type: 'addBaseline'; item: Omit<Baseline, 'id'> }
@@ -50,6 +53,14 @@ export function reducer(data: AppData, action: Action): AppData {
     }
     case 'deleteTask':
       return { ...data, tasks: data.tasks.filter((t) => t.id !== action.id) };
+    case 'restoreTask': {
+      if (data.tasks.some((t) => t.id === action.task.id)) return data;
+      const tasks = [...data.tasks];
+      tasks.splice(Math.max(0, Math.min(action.index, tasks.length)), 0, action.task);
+      return { ...data, tasks };
+    }
+    case 'moveTask':
+      return mapTask(data, action.id, (t) => ({ ...t, date: action.date }));
     case 'addFocusTime':
       if (!(action.seconds > 0)) return data;
       return mapTask(data, action.id, (t) => ({ ...t, focusedSec: t.focusedSec + action.seconds }));

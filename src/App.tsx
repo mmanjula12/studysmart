@@ -29,7 +29,14 @@ export function App() {
     window.scrollTo(0, 0);
   }, []);
 
-  const screenProps = { focusHeading: switched.current, go };
+  // The task picked with a ▶ button, handed to the Focus screen.
+  const [focusTaskId, setFocusTaskId] = useState<string | null>(null);
+  const startFocus = useCallback((id: string) => {
+    setFocusTaskId(id);
+    go('focus');
+  }, [go]);
+
+  const screenProps: ScreenProps = { focusHeading: switched.current, go, focusTaskId, startFocus };
 
   return (
     <div className={styles.app}>
@@ -88,4 +95,6 @@ export function App() {
 export interface ScreenProps {
   focusHeading: boolean;
   go: (id: TabId) => void;
+  focusTaskId: string | null;
+  startFocus: (taskId: string) => void;
 }
